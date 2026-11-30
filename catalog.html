@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catalog — Forged in Light</title> 
-   <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>Catalog — Forged in Light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
@@ -16,7 +16,7 @@
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="catalog.html" aria-current="page">Catalog</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contacts.html">Contacts</a></li>
                 <li><a href="checkout.html">Checkout</a></li>
@@ -26,12 +26,40 @@
 
     <main>
         <section>
-            <h1>Привет, это мой сайт</h1>
+            <h1>Catalog</h1>
+
+            <div class="field">
+    <label for="search">Search by name</label>
+    <input type="search" id="search" placeholder="For example, Gala" autocomplete="off">
+</div>
+
+            <div class="filters" role="group" aria-label="Category">
+                <button class="chip" type="button" data-filter="category" data-value="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="category" data-value="rings" aria-pressed="false">Rings</button>
+                <button class="chip" type="button" data-filter="category" data-value="earrings" aria-pressed="false">Earrings</button>
+                <button class="chip" type="button" data-filter="category" data-value="necklaces" aria-pressed="false">Necklaces</button>
+            </div>
+
+<div class="filters" role="group" aria-label="Metal">
+    <button class="chip" type="button" data-filter="metal" data-value="all" aria-pressed="true">All metals</button>
+    <button class="chip" type="button" data-filter="metal" data-value="gold" aria-pressed="false">Gold</button>
+    <button class="chip" type="button" data-filter="metal" data-value="silver" aria-pressed="false">Silver</button>
+</div>
+
+<button class="btn btn-secondary" type="button" id="reset-filters">Reset filters</button>
+
+<p id="result-count" aria-live="polite"></p>
+            <div class="grid" id="catalog-grid"></div>
+            
         </section>
     </main>
 
     <footer>
         <p>© 2026 Forged in Light</p>
     </footer>
+
+    <script src="data/products.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/catalog.js"></script>
 </body>
 </html>
