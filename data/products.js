@@ -1,14 +1,14 @@
 /* Данные украшений. Чтобы добавить товар, добавьте объект в массив. */
-var PRODUCTS = [
+const PRODUCTS = [
   { id: 1, name: "Gala Diamond Ring", category: "rings", metal: "gold", price: 249, isNew: true,
-    image: "img/img-placeholders/img/img-placeholders/img/p..01.svg", alt: "Gold ring with a brilliant-cut diamond (illustration)",
+    image: "img/img/p01.jpg", alt: "Gold ring with a brilliant-cut diamond (illustration)",
     description: "Minimalist 18K gold ring with a brilliant-cut diamond in a slim four-prong setting. Handmade in our studio." },
-  { id: 2, name: "Lune Hoop Earrings", category: "earrings", metal: "gold", price: 180, isNew: true,
-    image: "img/img-placeholders/img/img-placeholders/img/p..02.svg", alt: "Pair of thin gold hoop earrings (illustration)",
-    description: "Lightweight 18K gold hoops with a softly rounded profile. Comfortable for all-day wear." },
-  { id: 3, name: "Elara Gold Necklace", category: "necklaces", metal: "gold", price: 220, isNew: true,
-    image: "img/p03.svg", alt: "Fine gold chain necklace with a small round pendant (illustration)",
+  { id: 2, name: "Elara Gold Necklace", category: "necklaces", metal: "gold", price: 220, isNew: true,
+    image: "img/img/p03.jpg", alt: "Fine gold chain necklace with a small round pendant. Adjustable length from 40 to 45 cm.",
     description: "A fine 18K gold chain with a small polished pendant. Adjustable length from 40 to 45 cm." },
+    { id: 3, name: "Lune Hoop Earrings", category: "earrings", metal: "gold", price: 180, isNew: true,
+    image: "img/img/p02.jpg", alt: "Pair of thin gold hoop earrings (illustration)",
+    description: "Lightweight 18K gold hoops with a softly rounded profile. Comfortable for all-day wear." },
   { id: 4, name: "Aria Stud Ring", category: "rings", metal: "silver", price: 145, isNew: false,
     image: "img/p04.svg", alt: "Silver ring with a small stone (illustration)",
     description: "Sterling silver ring with a single clear stone. A quiet, everyday statement." },
