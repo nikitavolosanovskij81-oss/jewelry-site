@@ -320,3 +320,154 @@ body.modal-open { overflow: hidden; }
     .modal-box { grid-template-columns: 1fr 1fr; }
     .modal-info { display: flex; flex-direction: column; justify-content: center; padding: var(--space-4); }
 }
+
+/* ===== Логотип ===== */
+.logo img {
+    display: block;
+    height: 72px;
+    width: auto;
+}
+
+/* ===== Форма заказа ===== */
+.field select,
+.field textarea {
+    padding: 0 var(--space-2);
+    background: var(--bg-surface);
+    color: var(--text-dark);
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius);
+    font: 400 16px/24px var(--font-body);
+}
+
+.field select { min-height: 44px; }
+
+.field textarea {
+    padding: var(--space-1) var(--space-2);
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Поля формы по ТЗ: рамка 1px --text-muted */
+.field input { border-color: var(--text-muted); }
+
+/* Ошибка: рамка 2px --alert-red, текст 14px --alert-red-dark */
+.field [aria-invalid="true"] {
+    border: 2px solid var(--alert-red);
+}
+
+.error {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--alert-red-dark);
+}
+
+.hint {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+}
+
+.success {
+    max-width: 400px;
+    text-align: center;
+}
+
+.success-mark {
+    margin: 0 0 var(--space-1);
+    font-size: 48px;
+    line-height: 56px;
+    color: var(--accent-gold-dark);
+}
+
+/* ===== Бургер-меню (экраны уже 768px) ===== */
+.nav-toggle { display: none; }
+
+@media (max-width: 767px) {
+  header {
+    flex-wrap: wrap;
+    padding: var(--space-1) var(--space-2);
+  }
+  .logo img { height: 56px; }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .nav-toggle:hover { border-color: var(--text-dark); }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-dark);
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+  /* Три полоски -> крестик (сдвиг 7px = высота полоски 2px + зазор 5px) */
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Меню скрыто и выпадает под шапкой на всю ширину */
+  header nav { display: none; flex-basis: 100%; }
+  header nav.is-open { display: block; }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding-top: var(--space-1);
+  }
+  nav li + li { border-top: 1px solid var(--line-color); }
+  nav a {
+    display: flex;
+    width: 100%;
+    padding: 0 var(--space-1);
+  }
+  /* Текущая страница: золотая полоска слева вместо подчёркивания */
+  nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent-gold); }
+}
+
+/* ===== Кнопка «Наверх» ===== */
+.to-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 50; /* ниже модального окна (у него 100) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: var(--text-dark);
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden; /* пока скрыта, на неё нельзя попасть клавишей Tab */
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms, background-color 200ms ease;
+}
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.to-top:hover { background: var(--accent-gold-dark); }
+
+@media (min-width: 768px) {
+  .to-top { right: var(--space-4); bottom: var(--space-4); }
+}

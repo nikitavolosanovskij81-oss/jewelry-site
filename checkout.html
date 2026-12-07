@@ -3,35 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forged in Light</title>
+    <title>Checkout — Forged in Light</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
     <header>
-        <a href="index.html" class="logo">Forged in Light</a>
-        <nav>
+        <a href="index.html" class="logo"><img src="img/img/logo-stacked.svg" alt="Forged in Light" width="307" height="190"></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+        <nav id="site-nav" aria-label="Main">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="catalog.html">Catalog</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contacts.html">Contacts</a></li>
-                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="checkout.html" aria-current="page">Checkout</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <section>
-            <h1>Привет, это мой сайт</h1>
+            <h1>Order or try-on request</h1>
+
+            <form id="order-form" novalidate>
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+                    <p class="error" id="name-error" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+                    <p class="error" id="email-error" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+373 22 000 000" aria-describedby="phone-error">
+                    <p class="error" id="phone-error" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label for="item">Jewelry</label>
+                    <select id="item" name="item" aria-describedby="item-error"></select>
+                    <p class="error" id="item-error" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label for="comment">Comment (optional, max 300)</label>
+                    <textarea id="comment" name="comment" rows="4" aria-describedby="comment-error comment-count"></textarea>
+                    <p class="hint" id="comment-count">0 / 300</p>
+                    <p class="error" id="comment-error" hidden></p>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Send request</button>
+            </form>
+
+            <div class="success" id="order-success" hidden>
+                <p class="success-mark" aria-hidden="true">✓</p>
+                <h2 id="success-title" tabindex="-1">Request sent</h2>
+                <p>Thank you! We will contact you to confirm the date of your try-on.</p>
+                <a class="btn btn-secondary" href="catalog.html">Back to catalog</a>
+            </div>
         </section>
     </main>
 
     <footer>
         <p>© 2026 Forged in Light</p>
     </footer>
+
+    <script src="data/products.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/ui.js"></script>
 </body>
 </html>
